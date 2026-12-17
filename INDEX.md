@@ -489,4 +489,5 @@ DAIWAの釣りカテゴリ([https://www.daiwa.com/jp/fishingcategory/](https://w
 - glossary記事の関連用語見直しには[wiki-relatedtermsスキル](.claude/skills/wiki-relatedterms/SKILL.md)(`/wiki-relatedterms <ファイルパス>`)を使う。既存記事との相互リンクを補い、記事が存在しない用語はスタブ記事を新規作成する。
 - safety記事の執筆・リライトには[wiki-safetywriteスキル](.claude/skills/wiki-safetywrite/SKILL.md)(`/wiki-safetywrite <ファイルパス>`)を使う。報告書的な箇条書き羅列ではなく、読者に教える文章形式で書くsafetyカテゴリ特有のスタイル(詳細は[CLAUDE.md](CLAUDE.md)「safetyカテゴリの執筆スタイル」)を適用する。
 - manner記事の執筆・リライトには[wiki-mannerwriteスキル](.claude/skills/wiki-mannerwrite/SKILL.md)(`/wiki-mannerwrite <ファイルパス>`)を使う。safetyカテゴリと同様、読者に教える文章形式で書くmannerカテゴリ特有のスタイル(詳細は[CLAUDE.md](CLAUDE.md)「mannerカテゴリの執筆スタイル」)を適用する。
+- 記事への画像の配置には、全カテゴリ共通で[wiki-imageスキル](.claude/skills/wiki-image/SKILL.md)(`/wiki-image <ファイルパス>`)を使う。元画像の変換から、本文への挿入、参照切れの確認までを行う。画像がまだない記事には、どこに何の画像が要るかを提案する。
 - TSURI HUB本体への統合方式(`import_wiki`コマンドによるDBへの取り込み・本番運用の考え方)、および画像を扱う際の方針(縮小済みの画像を`images/`に置き、記事と一緒に取り込む設計)は[CLAUDE.md](CLAUDE.md)の「TSURI HUB本体への統合方針」「画像の扱い」を参照。
