@@ -124,29 +124,29 @@ DAIWAの釣りカテゴリ([https://www.daiwa.com/jp/fishingcategory/](https://w
 
 | ファイル名 | トピック | ステータス | 更新日 |
 |---|---|---|---|
-| [category/category_sabiki.md](category/category_sabiki.md) | サビキ釣り | 下書き | 2026-08-27 |
-| [category/category_ajing.md](category/category_ajing.md) | アジング | 下書き | 2026-08-27 |
-| [category/category_eging.md](category/category_eging.md) | エギング | 下書き | 2026-08-27 |
-| [category/category_offshore_jigging.md](category/category_offshore_jigging.md) | オフショアジギング | 下書き | 2026-08-27 |
-| [category/category_bass.md](category/category_bass.md) | バス釣り(ブラックバス) | 下書き | 2026-08-27 |
-| [category/category_trout_lure.md](category/category_trout_lure.md) | トラウトルアーフィッシング(管理釣り場) | 下書き | 2026-08-27 |
-| [category/category_fly.md](category/category_fly.md) | フライフィッシング | 下書き | 2026-08-27 |
-| [category/category_boat_tairaba.md](category/category_boat_tairaba.md) | タイラバ | 下書き | 2026-08-27 |
-| [category/category_ukifukase.md](category/category_ukifukase.md) | ウキフカセ釣り | 下書き | 2026-08-27 |
-| [category/category_kaijoutsuribori.md](category/category_kaijoutsuribori.md) | 海上釣堀 | 下書き | 2026-08-27 |
-| [category/category_nageduri.md](category/category_nageduri.md) | 投げ釣り | 下書き | 2026-08-27 |
-| [category/category_ayu_tomozuri.md](category/category_ayu_tomozuri.md) | 鮎の友釣り | 下書き | 2026-08-27 |
-| [category/category_keiryu.md](category/category_keiryu.md) | 渓流釣り(エサ釣り・ミャク釣り) | 下書き | 2026-08-27 |
-| [category/category_herabuna.md](category/category_herabuna.md) | へらぶな釣り | 下書き | 2026-08-27 |
-| [category/category_wakasagi.md](category/category_wakasagi.md) | ワカサギ釣り | 下書き | 2026-08-27 |
-| [category/category_tiprun.md](category/category_tiprun.md) | ティップランエギング | 下書き | 2026-08-28 |
-| [category/category_light_jigging.md](category/category_light_jigging.md) | ライトジギング・スーパーライトジギング(SLJ) | 下書き | 2026-08-28 |
-| [category/category_slow_jigging.md](category/category_slow_jigging.md) | スロージギング | 下書き | 2026-08-28 |
-| [category/category_shore_jigging.md](category/category_shore_jigging.md) | ショアジギング | 下書き | 2026-08-28 |
-| [category/category_seabass.md](category/category_seabass.md) | シーバスゲーム | 下書き | 2026-08-28 |
-| [category/category_rockfish.md](category/category_rockfish.md) | ロックフィッシュゲーム | 下書き | 2026-08-28 |
-| [category/category_mebaring.md](category/category_mebaring.md) | メバリング | 下書き | 2026-08-28 |
-| [category/category_chinning.md](category/category_chinning.md) | チニング | 下書き | 2026-08-28 |
+| [category/category_sabiki.md](category/category_sabiki.md) | サビキ釣り | 下書き | 2026-10-29 |
+| [category/category_ajing.md](category/category_ajing.md) | アジング | 下書き | 2026-10-29 |
+| [category/category_eging.md](category/category_eging.md) | エギング | 下書き | 2026-10-29 |
+| [category/category_offshore_jigging.md](category/category_offshore_jigging.md) | オフショアジギング | 下書き | 2026-10-29 |
+| [category/category_bass.md](category/category_bass.md) | バス釣り(ブラックバス) | 下書き | 2026-10-29 |
+| [category/category_trout_lure.md](category/category_trout_lure.md) | トラウトルアーフィッシング(管理釣り場) | 下書き | 2026-10-29 |
+| [category/category_fly.md](category/category_fly.md) | フライフィッシング | 下書き | 2026-10-29 |
+| [category/category_boat_tairaba.md](category/category_boat_tairaba.md) | タイラバ | 下書き | 2026-10-29 |
+| [category/category_ukifukase.md](category/category_ukifukase.md) | ウキフカセ釣り | 下書き | 2026-10-29 |
+| [category/category_kaijoutsuribori.md](category/category_kaijoutsuribori.md) | 海上釣堀 | 下書き | 2026-10-29 |
+| [category/category_nageduri.md](category/category_nageduri.md) | 投げ釣り | 下書き | 2026-10-29 |
+| [category/category_ayu_tomozuri.md](category/category_ayu_tomozuri.md) | 鮎の友釣り | 下書き | 2026-10-29 |
+| [category/category_keiryu.md](category/category_keiryu.md) | 渓流釣り(エサ釣り・ミャク釣り) | 下書き | 2026-10-29 |
+| [category/category_herabuna.md](category/category_herabuna.md) | へらぶな釣り | 下書き | 2026-10-29 |
+| [category/category_wakasagi.md](category/category_wakasagi.md) | ワカサギ釣り | 下書き | 2026-10-29 |
+| [category/category_tiprun.md](category/category_tiprun.md) | ティップランエギング | 下書き | 2026-10-29 |
+| [category/category_light_jigging.md](category/category_light_jigging.md) | ライトジギング・スーパーライトジギング(SLJ) | 下書き | 2026-10-29 |
+| [category/category_slow_jigging.md](category/category_slow_jigging.md) | スロージギング | 下書き | 2026-10-29 |
+| [category/category_shore_jigging.md](category/category_shore_jigging.md) | ショアジギング | 下書き | 2026-10-29 |
+| [category/category_seabass.md](category/category_seabass.md) | シーバスゲーム | 下書き | 2026-10-29 |
+| [category/category_rockfish.md](category/category_rockfish.md) | ロックフィッシュゲーム | 下書き | 2026-10-29 |
+| [category/category_mebaring.md](category/category_mebaring.md) | メバリング | 下書き | 2026-10-29 |
+| [category/category_chinning.md](category/category_chinning.md) | チニング | 下書き | 2026-10-29 |
 
 ## 9. technique(釣りテクニック)
 特定の釣種に限らない個別の技術・コツ(誘い方、アワセ方、ドラグ調整など)を扱う。対応する釣種は各記事から[8. category(釣種)](#8-category釣種)へリンクする。
@@ -159,23 +159,23 @@ DAIWAの釣りカテゴリ([https://www.daiwa.com/jp/fishingcategory/](https://w
 
 | ファイル名 | トピック | ステータス | 更新日 |
 |---|---|---|---|
-| [knot/knot_clinch.md](knot/knot_clinch.md) | クリンチノット | 下書き | 2026-08-24 |
-| [knot/knot_uni.md](knot/knot_uni.md) | ユニノット | 下書き | 2026-08-24 |
-| [knot/knot_fg.md](knot/knot_fg.md) | FGノット | 下書き | 2026-08-24 |
-| [knot/knot_sf.md](knot/knot_sf.md) | SFノット | 下書き | 2026-08-24 |
-| [knot/knot_pr.md](knot/knot_pr.md) | PRノット(新太郎ノット) | 下書き | 2026-08-24 |
-| [knot/knot_palomar.md](knot/knot_palomar.md) | パロマーノット | 下書き | 2026-08-24 |
-| [knot/knot_surgeon.md](knot/knot_surgeon.md) | サージェンスノット(ダブルサージェンスノット) | 下書き | 2026-08-24 |
-| [knot/knot_blood.md](knot/knot_blood.md) | ブラッドノット(アメリカ結び) | 下書き | 2026-08-24 |
-| [knot/knot_uchigake.md](knot/knot_uchigake.md) | 内掛け結び | 下書き | 2026-08-24 |
-| [knot/knot_sotogake.md](knot/knot_sotogake.md) | 外掛け結び | 下書き | 2026-08-24 |
-| [knot/knot_snell.md](knot/knot_snell.md) | スネル結び(フィンガーノット) | 下書き | 2026-08-24 |
-| [knot/knot_chichiwa.md](knot/knot_chichiwa.md) | チチワ結び(投げ縄結び) | 下書き | 2026-08-24 |
-| [knot/knot_figure8loop.md](knot/knot_figure8loop.md) | 8の字結び(エイトノットループ) | 下書き | 2026-08-24 |
+| [knot/knot_clinch.md](knot/knot_clinch.md) | クリンチノット(シングル/ダブルクリンチノット) | 完了 | 2026-12-18 |
+| [knot/knot_uni.md](knot/knot_uni.md) | ユニノット | 完了 | 2026-12-17 |
+| [knot/knot_fg.md](knot/knot_fg.md) | FGノット | 完了 | 2026-12-18 |
+| [knot/knot_sf.md](knot/knot_sf.md) | SFノット | 下書き | 2026-12-17 |
+| [knot/knot_pr.md](knot/knot_pr.md) | PRノット | 完了 | 2026-12-18 |
+| [knot/knot_palomar.md](knot/knot_palomar.md) | パロマーノット | 下書き | 2026-12-17 |
+| [knot/knot_surgeon.md](knot/knot_surgeon.md) | サージェンスノット(ダブルサージェンスノット) | 下書き | 2026-12-17 |
+| [knot/knot_blood.md](knot/knot_blood.md) | ブラッドノット(アメリカ結び) | 下書き | 2026-12-17 |
+| [knot/knot_uchigake.md](knot/knot_uchigake.md) | 内掛け結び | 完了 | 2026-12-17 |
+| [knot/knot_sotogake.md](knot/knot_sotogake.md) | 外掛け結び | 完了 | 2026-12-15 |
+| [knot/knot_snell.md](knot/knot_snell.md) | スネル結び(フィンガーノット) | 下書き | 2026-12-17 |
+| [knot/knot_chichiwa.md](knot/knot_chichiwa.md) | チチワ結び(投げ縄結び) | 完了 | 2026-12-17 |
+| [knot/knot_figure8loop.md](knot/knot_figure8loop.md) | 8の字結び(エイトノットループ) | 完了 | 2026-12-16 |
 | [knot/knot_perfectionloop.md](knot/knot_perfectionloop.md) | パーフェクションループ | 下書き | 2026-08-24 |
-| [knot/knot_noname.md](knot/knot_noname.md) | ノーネームノット(8の字ぐるぐるノット) | 下書き | 2026-08-24 |
-| [knot/knot_hangman.md](knot/knot_hangman.md) | ハングマンズノット(ブリンソンノット) | 下書き | 2026-08-24 |
-| [knot/knot_densha.md](knot/knot_densha.md) | 電車結び | 下書き | 2026-08-24 |
+| [knot/knot_noname.md](knot/knot_noname.md) | ノーネームノット | 完了 | 2026-12-18 |
+| [knot/knot_hangman.md](knot/knot_hangman.md) | ハングマンズノット(ブリンソンノット) | 下書き | 2026-12-17 |
+| [knot/knot_densha.md](knot/knot_densha.md) | 電車結び | 完了 | 2026-12-17 |
 | [knot/knot_arbor.md](knot/knot_arbor.md) | アーバーノット | 下書き | 2026-08-24 |
 | [knot/knot_bimini.md](knot/knot_bimini.md) | ビミニツイスト | 下書き | 2026-08-24 |
 | [knot/knot_spider.md](knot/knot_spider.md) | スパイダーヒッチ | 下書き | 2026-08-24 |
@@ -489,4 +489,5 @@ DAIWAの釣りカテゴリ([https://www.daiwa.com/jp/fishingcategory/](https://w
 - glossary記事の関連用語見直しには[wiki-relatedtermsスキル](.claude/skills/wiki-relatedterms/SKILL.md)(`/wiki-relatedterms <ファイルパス>`)を使う。既存記事との相互リンクを補い、記事が存在しない用語はスタブ記事を新規作成する。
 - safety記事の執筆・リライトには[wiki-safetywriteスキル](.claude/skills/wiki-safetywrite/SKILL.md)(`/wiki-safetywrite <ファイルパス>`)を使う。報告書的な箇条書き羅列ではなく、読者に教える文章形式で書くsafetyカテゴリ特有のスタイル(詳細は[CLAUDE.md](CLAUDE.md)「safetyカテゴリの執筆スタイル」)を適用する。
 - manner記事の執筆・リライトには[wiki-mannerwriteスキル](.claude/skills/wiki-mannerwrite/SKILL.md)(`/wiki-mannerwrite <ファイルパス>`)を使う。safetyカテゴリと同様、読者に教える文章形式で書くmannerカテゴリ特有のスタイル(詳細は[CLAUDE.md](CLAUDE.md)「mannerカテゴリの執筆スタイル」)を適用する。
-- TSURI HUB本体への統合方式(`import_wiki`コマンドによるDBへの取り込み・本番運用の考え方)、および画像を扱う際の方針(gitには含めず別途一括インポートする設計)は[CLAUDE.md](CLAUDE.md)の「TSURI HUB本体への統合方針」「画像の扱い」を参照。
+- 記事への画像の配置には、全カテゴリ共通で[wiki-imageスキル](.claude/skills/wiki-image/SKILL.md)(`/wiki-image <ファイルパス>`)を使う。元画像の変換から、本文への挿入、参照切れの確認までを行う。画像がまだない記事には、どこに何の画像が要るかを提案する。
+- TSURI HUB本体への統合方式(`import_wiki`コマンドによるDBへの取り込み・本番運用の考え方)、および画像を扱う際の方針(縮小済みの画像を`images/`に置き、記事と一緒に取り込む設計)は[CLAUDE.md](CLAUDE.md)の「TSURI HUB本体への統合方針」「画像の扱い」を参照。
