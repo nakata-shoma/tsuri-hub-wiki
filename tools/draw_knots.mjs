@@ -316,6 +316,20 @@ function clinch() {
     [278, -112, 34], [270, -60, 34]], 0, y);
   const main = (y) => label(900, y + 80, "本線", MAIN);
 
+  // ダブルクリンチノット。環の右の縁に、ラインを同じ向きで2周巻き付ける。2周を離して描くため、環を大きくする
+  const foldTwice = () => {
+    const y = 150, ring = { x: 148, radius: 90 };
+    const bigEye = Array.from({ length: 33 }, (_, i) => {
+      const angle = Math.PI + (i * Math.PI) / 16;
+      return [ring.x + ring.radius * Math.cos(angle), y + ring.radius * Math.sin(angle), -10];
+    });
+    return { height: 300, body: ropes({ points: bigEye, color: METAL, core: 12 }, { points: [[WIDTH + 60, y + GAP, 0], ...place([[600, GAP, 0],
+      [320, 56, 4], [230, 60, 4], [180, 56, 2], [146, 40, -12], [190, 22, -28], [250, 18, -30], [320, 16, -24],
+      [380, -6, -8], [372, -50, 8], [330, -64, 8], [250, -64, 6], [200, -58, 4], [146, -40, -12], [190, -24, -28], [250, -22, -30], [320, -20, -24],
+      [420, -GAP, -6], [500, -GAP, 0], [760, -GAP, 0]], 0, y)], color: MAIN }) + eyeShank(y)
+      + main(y) + label(700, y - 46, "端糸", MAIN) + arrow(`M 480 ${y - 58} L 590 ${y - 58}`) };
+  };
+
   const wrap = () => {
     const y = 180;
     return eyeFigure(310, y, [...start(y), ...place([[650, -70, 10], [700, -110, 10]], 0, y)],
@@ -340,7 +354,7 @@ function clinch() {
       [240, 0, 28], [260, -2, 6], [271, -24, -12], [277, -56, -14], [283, -88, 34], [294, -138, 34]], 0, y),
       main(y) + label(358, y - 112, "端糸", MAIN) + arrow(`M 580 ${y - 36} L 720 ${y - 36}`));
   };
-  return { "01": foldAtEye(), "02": wrap(), "03": small(), "04": big(), "05": finish() };
+  return { "01": foldAtEye(), "02": foldTwice(), "03": wrap(), "04": small(), "05": big(), "06": finish() };
 }
 
 function hangman() {
@@ -638,13 +652,16 @@ function fg() {
       + label(130, y - 40, "メインライン", MAIN) + label(880, y - 40, "端糸", MAIN) + label(600, 280, "リーダー", LEADER)
       + arrow(`M 240 ${y + 46} L 110 ${y + 46}`) + arrow(`M 760 ${y + 46} L 890 ${y + 46}`) };
   };
-  const coilOnLine = () => {
+  // 端糸側で1回、本線側で1回の2枚に分ける
+  const firstTurn = [[500, 260, 30], [500, 80, 30], [500, 0, 34], [506, -64, 10], [540, -92, 0], [576, -64, -10], [584, 0, -34], [590, 64, -10], [626, 92, 0], [662, 64, 10], [670, 0, 34]];
+  const coilOnLine = (leader, tipArrow) => {
     const y = 230;
-    return { height: 430, body: ropes(pe([[-60, y, 0], [500, y, 0], [WIDTH + 60, y, 0]]),
-      thick(place([[500, 260, 30], [500, 80, 30], [500, 0, 34], [506, -64, 10], [540, -92, 0], [576, -64, -10], [584, 0, -34], [590, 64, -10], [626, 92, 0], [662, 64, 10], [670, 0, 34],
-        [668, -90, 10], [620, -150, 0], [510, -172, 0], [410, -146, 0], [372, -80, -10], [366, 0, -34], [358, 64, -10], [322, 92, 0], [288, 64, 10], [280, 0, 34], [276, -100, 34], [262, -186, 34]], 0, y)))
-      + label(120, y - 40, "メインライン", MAIN) + label(880, y - 40, "端糸", MAIN) + label(600, y + 180, "リーダー", LEADER) + arrow(`M 216 ${y - 80} L 206 ${y - 160}`) };
+    return { height: 430, body: ropes(pe([[-60, y, 0], [500, y, 0], [WIDTH + 60, y, 0]]), thick(place(leader, 0, y)))
+      + label(120, y - 40, "メインライン", MAIN) + label(880, y - 40, "端糸", MAIN) + label(600, y + 180, "リーダー", LEADER) + arrow(tipArrow(y)) };
   };
+  const tagSide = () => coilOnLine([...firstTurn, [672, -90, 34], [676, -180, 34]], (y) => `M 730 ${y - 80} L 740 ${y - 160}`);
+  const mainSide = () => coilOnLine([...firstTurn, [668, -90, 10], [620, -150, 0], [510, -172, 0], [410, -146, 0], [372, -80, -10], [366, 0, -34],
+    [358, 64, -10], [322, 92, 0], [288, 64, 10], [280, 0, 34], [276, -100, 34], [262, -186, 34]], (y) => `M 216 ${y - 80} L 206 ${y - 160}`);
   const right = 800, left = 520;
   const tie = () => {
     const y = 190, [a, b] = weave(right, left, 12, y, 19);
@@ -663,7 +680,7 @@ function fg() {
     const y = 110, [a, b] = weave(right, left, 12, y, 19), end = hitchedEnd(left - 4, y);
     return { height: 200, body: ropes(thick([[WIDTH + 60, y, 5], [600, y, 5], end.leaderEnd]), pe([...a, ...end.main.reverse()]), pe([...b, [left - 20, y - 14, 0]]), ...end.parts) + pairNames(y) };
   };
-  return { "01": cross(), "02": coilOnLine(), "03": tie(), "04": finishBoth(), "05": finish() };
+  return { "01": cross(), "02": tagSide(), "03": mainSide(), "04": tie(), "05": finishBoth(), "06": finish() };
 }
 
 /** PRノットの道具。先の管からPEラインが出る。線の端に管の先を合わせる */

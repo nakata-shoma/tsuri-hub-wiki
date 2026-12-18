@@ -159,23 +159,23 @@ DAIWAの釣りカテゴリ([https://www.daiwa.com/jp/fishingcategory/](https://w
 
 | ファイル名 | トピック | ステータス | 更新日 |
 |---|---|---|---|
-| [knot/knot_clinch.md](knot/knot_clinch.md) | クリンチノット | 下書き | 2026-12-17 |
-| [knot/knot_uni.md](knot/knot_uni.md) | ユニノット | 下書き | 2026-12-17 |
-| [knot/knot_fg.md](knot/knot_fg.md) | FGノット | 下書き | 2026-12-17 |
+| [knot/knot_clinch.md](knot/knot_clinch.md) | クリンチノット(シングル/ダブルクリンチノット) | 完了 | 2026-12-18 |
+| [knot/knot_uni.md](knot/knot_uni.md) | ユニノット | 完了 | 2026-12-17 |
+| [knot/knot_fg.md](knot/knot_fg.md) | FGノット | 完了 | 2026-12-18 |
 | [knot/knot_sf.md](knot/knot_sf.md) | SFノット | 下書き | 2026-12-17 |
-| [knot/knot_pr.md](knot/knot_pr.md) | PRノット(新太郎ノット) | 下書き | 2026-12-17 |
+| [knot/knot_pr.md](knot/knot_pr.md) | PRノット | 完了 | 2026-12-18 |
 | [knot/knot_palomar.md](knot/knot_palomar.md) | パロマーノット | 下書き | 2026-12-17 |
 | [knot/knot_surgeon.md](knot/knot_surgeon.md) | サージェンスノット(ダブルサージェンスノット) | 下書き | 2026-12-17 |
 | [knot/knot_blood.md](knot/knot_blood.md) | ブラッドノット(アメリカ結び) | 下書き | 2026-12-17 |
-| [knot/knot_uchigake.md](knot/knot_uchigake.md) | 内掛け結び | 下書き | 2026-12-17 |
-| [knot/knot_sotogake.md](knot/knot_sotogake.md) | 外掛け結び | 下書き | 2026-12-17 |
+| [knot/knot_uchigake.md](knot/knot_uchigake.md) | 内掛け結び | 完了 | 2026-12-17 |
+| [knot/knot_sotogake.md](knot/knot_sotogake.md) | 外掛け結び | 完了 | 2026-12-15 |
 | [knot/knot_snell.md](knot/knot_snell.md) | スネル結び(フィンガーノット) | 下書き | 2026-12-17 |
-| [knot/knot_chichiwa.md](knot/knot_chichiwa.md) | チチワ結び(投げ縄結び) | 下書き | 2026-12-17 |
-| [knot/knot_figure8loop.md](knot/knot_figure8loop.md) | 8の字結び(エイトノットループ) | 下書き | 2026-12-17 |
+| [knot/knot_chichiwa.md](knot/knot_chichiwa.md) | チチワ結び(投げ縄結び) | 完了 | 2026-12-17 |
+| [knot/knot_figure8loop.md](knot/knot_figure8loop.md) | 8の字結び(エイトノットループ) | 完了 | 2026-12-16 |
 | [knot/knot_perfectionloop.md](knot/knot_perfectionloop.md) | パーフェクションループ | 下書き | 2026-08-24 |
-| [knot/knot_noname.md](knot/knot_noname.md) | ノーネームノット(8の字ぐるぐるノット) | 下書き | 2026-12-17 |
+| [knot/knot_noname.md](knot/knot_noname.md) | ノーネームノット | 完了 | 2026-12-18 |
 | [knot/knot_hangman.md](knot/knot_hangman.md) | ハングマンズノット(ブリンソンノット) | 下書き | 2026-12-17 |
-| [knot/knot_densha.md](knot/knot_densha.md) | 電車結び | 下書き | 2026-12-17 |
+| [knot/knot_densha.md](knot/knot_densha.md) | 電車結び | 完了 | 2026-12-17 |
 | [knot/knot_arbor.md](knot/knot_arbor.md) | アーバーノット | 下書き | 2026-08-24 |
 | [knot/knot_bimini.md](knot/knot_bimini.md) | ビミニツイスト | 下書き | 2026-08-24 |
 | [knot/knot_spider.md](knot/knot_spider.md) | スパイダーヒッチ | 下書き | 2026-08-24 |
