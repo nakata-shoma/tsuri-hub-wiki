@@ -779,9 +779,25 @@ function noname() {
     return figure(270, y, [pe(place([...through, [600, -60, -10], [720, -84, 0]], 0, y))], arrow(`M 590 ${y - 98} L 690 ${y - 118}`));
   };
   const from = 560, to = 800;
+  const outward = [...through, [534, -34, 0], ...wrapsFromTop(7, from, to, 0, 21, 40)];
+  /** 巻き終わりで掛けたハーフヒッチ。巻きと同じ向きに回るよう、looseHitch を左右に反転して使う */
+  const hitch = (y) => looseHitch(0, 0).map(([dx, dy, z]) => [to + 12 - dx * 0.75, y + dy * 0.85, z]);
+  /** 締めたハーフヒッチ。x は巻いた部分の右端 */
+  const knob = (x, y) => tightHitches(x + 18, 1, y, 22);
+  const wrap = () => {
+    const y = 150;
+    return figure(270, y, [pe(place([...outward, [to + 12, -40, 0], [to + 22, -110, 0]], 0, y))],
+      label(to + 90, y - 84, "端糸", MAIN) + arrow(`M ${from + 10} ${y - 70} L ${to - 30} ${y - 70}`));
+  };
+  const lock = () => {
+    const y = 170;
+    return { height: 300, body: ropes(thick(place(eight, 0, y)), pe([...place(outward, 0, y), ...hitch(y)]))
+      + label(104, y + 110, "メインライン", MAIN) + label(640, y + 70, "リーダー", LEADER) + label(to - 10, y - 90, "端糸", MAIN)
+      + arrow(`M ${to + 88} ${y - 70} L ${to + 94} ${y - 140}`) };
+  };
   const back = () => {
     const y = 150, turns = 4, stop = to - turns * DENSE;
-    return figure(270, y, [pe(place([...through, [534, -34, 0], ...wrapsFromTop(7, from, to, 0, 21, 40)], 0, y)),
+    return figure(270, y, [pe(place(outward, 0, y)), knob(to + 4, y),
       pe(place([...denseWraps(turns, to + 4, -1, 0, 24), [stop, -50, 60], [stop - 8, -110, 60]], 0, y))],
       label(stop + 60, y - 84, "端糸", MAIN) + arrow(`M ${stop - 40} ${y - 70} L ${stop - 160} ${y - 70}`));
   };
@@ -789,27 +805,34 @@ function noname() {
     pe(place([...denseWraps(13, 770, -1, 0), [534, -20, 0], [504, -14, -34], [420, 6, 0], [348, 26, 34], [280, 50, 0], [222, 62, -34], [160, 64, -30], [70, 66, -30]], 0, y))];
   const retrace = () => {
     const y = 130;
-    return { height: 270, body: ropes(thick(place(eight, 0, y)), ...wrapped(y)) + label(110, y - 36, "端糸", LEADER) + label(900, y + 62, "リーダー", LEADER) + label(110, y + 114, "端糸", MAIN)
+    return { height: 270, body: ropes(thick(place(eight, 0, y)), ...wrapped(y), knob(770, y)) + label(110, y - 36, "端糸", LEADER) + label(900, y + 62, "リーダー", LEADER) + label(110, y + 114, "端糸", MAIN)
       + arrow(`M 330 ${y + 120} L 200 ${y + 120}`) };
   };
-  /** 締まりかけの8の字。線の通り道は締める前と同じまま縮める */
-  const shrunk = (points, cx, y) => points.map(([x, dy, z]) => [cx + (x - 355) * 0.6, y + dy * 0.58, z]);
-  const returned = [[534, -22, 0], [504, -16, -34], [420, 4, 0], [348, 30, 34], [280, 58, 0], [214, 66, -34]];
+  /** 締め込んだ8の字。線の通り道は締める前と同じまま縮める */
+  // これ以上縮めると線どうしの間が無くなり、重なり順の区切りが角ばって見える。すき間の白は、奥に敷いた面で隠す
+  const SX = 0.4, SY = 0.42;
+  const shrunk = (points, cx, y) => points.map(([x, dy, z]) => [cx + (x - 355) * SX, y + dy * SY, z]);
+  const eightRight = (cx) => cx + (510 - 355) * SX;
+  const eightFill = (cx, y) => part(`<ellipse cx="${cx}" cy="${y}" rx="${140 * SX}" ry="${78 * SY}" fill="${LEADER.core}"/>`, -60);
+  // 端糸は本線と同じ通り道を戻る。2本が重なると重なり順が区間ごとに入れ替わり、縁の線が破線のように見えるため、線の太さ以上離して平行に通す
+  const mainInside = (cx, y) => shrunk(through.slice(2), cx, y + 8);
+  const tagInside = (cx, y) => shrunk(through.slice(2).reverse(), cx, y - 8);
   const tighten = () => {
-    const y = 120, cx = 400, start = cx + 112;
-    return { height: 230, body: ropes(thick([[-60, y - 34, 5], [140, y - 30, 5], [250, y - 16, -10], ...shrunk(eight.slice(2, -3), cx, y), [cx + 130, y, 5], [WIDTH + 60, y, 5]]),
-      pe([[-60, y + 22, -20], [140, y + 22, -20], ...shrunk(through.slice(2), cx, y), [start, y - 8, -30]]),
-      pe([...denseWraps(13, start + 13 * DENSE, -1, y), ...shrunk(returned, cx, y), [200, y + 40, -20], [70, y + 40, -20]]))
+    const y = 120, cx = 400, start = eightRight(cx) + 19, wrapEnd = start + 13 * DENSE;
+    return { height: 230, body: ropes(thick([[-60, y - 34, 5], [140, y - 30, 5], [250, y - 16, -10], ...shrunk(eight.slice(2, -3), cx, y), [eightRight(cx) + 37, y, 5], [WIDTH + 60, y, 5]]),
+      pe([[-60, y + 22, -20], [140, y + 22, -20], ...mainInside(cx, y), [start, y - 8, -30]]),
+      pe([...denseWraps(13, wrapEnd, -1, y), ...tagInside(cx, y), [200, y + 4, -20], [70, y + 4, -20]]), knob(wrapEnd, y), eightFill(cx, y))
       + label(110, y - 58, "端糸", LEADER) + label(112, y + 88, "メインライン", MAIN) + label(900, y + 62, "リーダー", LEADER)
       + arrow(`M 370 ${y + 86} L 260 ${y + 86}`) + arrow(`M 790 ${y - 46} L 910 ${y - 46}`) };
   };
   const finish = () => {
-    const y = 100, cx = 520, start = cx + 112, end = hitchedEnd(412, y);
-    return { height: 190, body: ropes(thick([end.leaderEnd, [400, y, 5], ...shrunk(eight.slice(2, -3), cx, y), [cx + 130, y, 5], [WIDTH + 60, y, 5]]),
-      pe([...end.main, ...shrunk(through.slice(2), cx, y), [start, y - 8, -30]]),
-      pe([...denseWraps(13, start + 13 * DENSE, -1, y), ...shrunk(returned, cx, y), [400, y + 26, -10]]), ...end.parts) + label(112, y + 62, "メインライン", MAIN) + label(900, y + 62, "リーダー", LEADER) };
+    // ハーフヒッチは8の字のすぐ左から掛け始める
+    const y = 100, right = 412, cx = right + (355 - 200) * SX + 16, start = eightRight(cx) + 19, wrapEnd = start + 13 * DENSE, end = hitchedEnd(right, y);
+    return { height: 190, body: ropes(thick([end.leaderEnd, [right - 12, y, 5], ...shrunk(eight.slice(2, -3), cx, y), [eightRight(cx) + 37, y, 5], [WIDTH + 60, y, 5]]),
+      pe([...end.main, ...mainInside(cx, y), [start, y - 8, -30]]),
+      pe([...denseWraps(13, wrapEnd, -1, y), ...tagInside(cx, y), [right - 12, y - 4, -14]]), knob(wrapEnd, y), eightFill(cx, y), ...end.parts) + label(112, y + 62, "メインライン", MAIN) + label(900, y + 62, "リーダー", LEADER) };
   };
-  return { "01": make(), "02": pass(), "03": back(), "04": retrace(), "05": tighten(), "06": finish() };
+  return { "01": make(), "02": pass(), "03": wrap(), "04": lock(), "05": back(), "06": retrace(), "07": tighten(), "08": finish() };
 }
 
 // ---- 針にハリスを結ぶノット ----
