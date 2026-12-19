@@ -1,5 +1,5 @@
 /*
- * ノットの手順の図を描き、image_inbox/knot/<記事のファイル名>/ へPNGで書き出す。
+ * ノットとロープワークの手順の図を描き、image_inbox/<カテゴリ>/<記事のファイル名>/ へPNGで書き出す。
  * 使い方: node tools/draw_knots.mjs [記事のファイル名]   続けて tools\convert_images.cmd でWebPにする。
  *
  * 線は中心の通り道を [x, y, z] の点で表す(yは下向き、zは手前向き)。線の上下の重なりはzだけで決まる。
@@ -962,7 +962,312 @@ function snell() {
   return { "01": loop(), "02": under(), "03": over(), "04": pull(), "05": finish() };
 }
 
+// ---- ロープワーク ----
+// 1本のロープは青、2本をつなぐ記事は青と水色で描く。リング・杭・クリートは灰色で、名前の字は付けない
+
+/** 縦向きに考えた点を、上が右を向くように回す。元綱が右へ出る横長の図になる */
+const toRight = (points, cx, cy) => points.map(([x, y, z]) => [cx - y, cy + x, z]);
+const scaled = (points, s) => points.map(([x, y, z]) => [x * s, y * s, z]);
+
+/** 正面から見たリング。ロープは手前(z>0)と奥(z<-20)を通す */
+const ringOf = (cx, cy, radius = 56) => ({
+  points: Array.from({ length: 35 }, (_, i) => {
+    const angle = (i * Math.PI) / 16;
+    return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle), -10];
+  }),
+  color: METAL, core: 14,
+});
+
+const rope = (points) => ({ points, color: MAIN });
+const arrowPath = (points) => `M ${points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(" L ")}`;
+/** 3点を通る曲がった矢印。中の点は曲がり具合を決める制御点 */
+const arrowCurve = ([a, b, c]) => `M ${a[0]} ${a[1]} Q ${b[0]} ${b[1]} ${c[0]} ${c[1]}`;
+
+function moyai() {
+  const cx = 600;
+  /** リングを通って戻る部分。leg は輪の側、back は端の側の、縦向きの図での横の位置 */
+  const throughRing = (leg, back) => [[leg, 230, 0], [50, 360, 0], [30, 414, 5], [18, 470, -20], [12, 526, -34], [0, 556, -10],
+    [-14, 546, 20], [-20, 526, 30], [-24, 470, 30], [-28, 414, 30], [back, 330, 10], [back, 200, 0]];
+  // 小さな輪(6の字)。元綱が下、輪の側のロープが上になって交差する
+  const hole = [[0, -110, 0], [0, -70, -5], [2, -42, -32], [24, -30, -10], [40, -2, 0], [30, 30, 0], [0, 42, 0], [-30, 30, 0], [-40, 0, 0],
+    [-28, -28, 10], [-4, -42, 10], [20, -46, 10], [48, -40, 0], [66, -14, 0], [72, 30, 0], [72, 110, 0]];
+  const up = [[-30, 110, 0], [-22, 70, 0], [-14, 40, -34], [-12, 0, 0], [-14, -36, 34], [-24, -70, 20]];
+  const around = [[-24, -100, 0], [0, -122, -34], [24, -100, 0], [24, -70, 34], [16, -44, 34], [14, -10, 30], [14, 20, 0], [16, 42, -34],
+    [24, 80, -10], [32, 140, 0], [34, 200, 0]];
+  const standing = [[0, -460, 0], [0, -300, 0]];
+
+  const draw = (height, cy, points, extra) => ({
+    height, body: ropes(ringOf(cx - 470, cy), rope(toRight(points, cx, cy))) + extra,
+  });
+  const at = (cy, points) => toRight(points.map(([x, y]) => [x, y, 0]), cx, cy);
+  const names = (cy, tagX, tagY) => label(900, cy - 34, "元綱", MAIN) + label(tagX, tagY, "端", MAIN);
+
+  const pass = () => {
+    const cy = 130;
+    return draw(260, cy, [...standing, [0, -100, 0], ...throughRing(36, -44), [-44, 150, 0], [-44, 110, 0]],
+      names(cy, 530, cy - 30) + arrow(arrowPath(at(cy, [[-90, 300], [-90, 150]]))));
+  };
+  const s = 1.6, loose = (points) => scaled(points, s);
+  const loop = () => {
+    const cy = 150;
+    return draw(310, cy, [...standing, ...loose(hole), ...throughRing(72 * s, -30 * s), [-30 * s, 150, 0], [-30 * s, 120, 0]],
+      names(cy, 470, cy - 75));
+  };
+  const up1 = () => {
+    const cy = 150;
+    return draw(310, cy, [...standing, ...loose(hole), ...throughRing(72 * s, -30 * s), ...loose(up), [-26 * s, -110 * s, 20]],
+      names(cy, 720, cy - 75) + arrow(arrowCurve(at(cy, [[-60, -200], [0, -290], [60, -200]]))));
+  };
+  const back = () => {
+    const cy = 150;
+    return draw(310, cy, [...standing, ...loose(hole), ...throughRing(72 * s, -30 * s), ...loose(up), ...loose(around)],
+      names(cy, 320, cy + 22) + arrow(arrowPath(at(cy, [[84, 160], [84, 300]]))));
+  };
+  const t = 1.25, tight = (points) => scaled(points, t);
+  const finish = () => {
+    const cy = 120;
+    return draw(290, cy, [...standing, ...tight(hole), ...throughRing(72 * t, -30 * t), ...tight(up), ...tight(around)],
+      label(900, cy + 66, "元綱", MAIN) + label(320, cy + 18, "端", MAIN)
+      + arrow(arrowPath(at(cy, [[-50, -250], [-50, -380]]))) + arrow(arrowPath(at(cy, [[135, 120], [135, 240]]))));
+  };
+  return { "01": pass(), "02": loop(), "03": up1(), "04": back(), "05": finish() };
+}
+
+/** 横向きの棒。ロープは手前(z>0)と奥(z<-20)を通り、奥の線は棒に隠れる */
+const rail = (y, half = 22) => part(`<rect x="-20" y="${y - half}" width="${WIDTH + 40}" height="${half * 2}" fill="${METAL.core}" stroke="${METAL.edge}" stroke-width="3"/>`, -10);
+/** 縦向きの杭 */
+const post = (x, height, half = 32) => part(`<rect x="${x - half}" y="-20" width="${half * 2}" height="${height + 40}" fill="${METAL.core}" stroke="${METAL.edge}" stroke-width="3"/>`, -10);
+
+function makimusubi() {
+  const cx = 500;
+  // 横の位置だけを k 倍して広げる。締めた図は k を小さくする
+  const first = (k) => [[20 * k, 320, 5], [20 * k, 140, 8], [20 * k, 50, 15], [20 * k, 20, 15], [21 * k, -20, 12], [23 * k, -35, 0],
+    [28 * k, -25, -30], [32 * k, 0, -40], [38 * k, 25, -30], [44 * k, 35, 0]];
+  const cross = (k) => [[36 * k, 30, 30], [20 * k, 18, 40], [7 * k, 0, 42], [-8 * k, -18, 40], [-22 * k, -30, 30], [-30 * k, -35, 0],
+    [-26 * k, -25, -30], [-22 * k, 0, -40], [-18 * k, 25, -30], [-14 * k, 35, 0]];
+  const tuck = (k) => [[-10 * k, 28, 10], [-6 * k, 10, 12], [-2 * k, -10, 12], [3 * k, -30, 10], [6 * k, -45, 8], [10 * k, -100, 5], [12 * k, -320, 5]];
+  const draw = (cy, points, extra) => ({ height: 400, body: ropes(rope(place(points, cx, cy))) + rail(cy) + extra });
+  const k = 3;
+  const one = () => {
+    const cy = 170;
+    return { height: 400, body: ropes(rope(place([...first(k), [48 * k, 70, 10], [56 * k, 150, 8], [60 * k, 190, 8]], cx, cy)), rail(cy))
+      + label(cx + 20 * k - 70, cy + 190, "元綱", MAIN) + label(cx + 56 * k + 60, cy + 175, "端", MAIN)
+      + arrow(arrowCurve([[cx + 80 * k, cy + 140], [cx + 80 * k, cy - 70], [cx + 10 * k, cy - 110]])) };
+  };
+  const two = () => {
+    const cy = 170;
+    return { height: 400, body: ropes(rope(place([...first(k), ...cross(k), [-16 * k, 70, 10], [-22 * k, 150, 8], [-24 * k, 190, 8]], cx, cy)), rail(cy))
+      + label(cx + 20 * k + 70, cy + 190, "元綱", MAIN) + label(cx - 24 * k - 50, cy + 175, "端", MAIN)
+      + arrow(arrowCurve([[cx - 50 * k, cy + 150], [cx - 50 * k, cy - 30], [cx - 2 * k, cy - 110]])) };
+  };
+  const done = (kk, cy, extra) => ({ height: 400, body: ropes(rope(place([...first(kk), ...cross(kk), ...tuck(kk)], cx, cy)), rail(cy)) + extra });
+  const pass = () => done(k, 200, label(cx + 20 * k + 70, 390, "元綱", MAIN) + label(cx + 12 * k + 60, 50, "端", MAIN)
+    + arrow(`M ${cx + 12 * k - 60} 110 L ${cx + 12 * k - 60} 20`));
+  const t = 1.7;
+  const finish = () => done(t, 200, label(cx - 40, 390, "元綱", MAIN) + label(cx + 12 * t + 60, 50, "端", MAIN)
+    + arrow(`M ${cx - 70} 110 L ${cx - 70} 20`) + arrow(`M ${cx + 110} 290 L ${cx + 110} 380`));
+  return { "01": one(), "02": two(), "03": pass(), "04": finish() };
+}
+
+function figure8() {
+  // 重なり順の区切りごとに線に継ぎ目が出るため、交差する所以外のzは10にそろえる
+  const knot = [[1060, 0, 10], [700, 0, 10], [585, 0, 10], [540, 0, 10], [520, 0, -30], [500, 0, 10], [440, 0, 10], [405, -6, 10],
+    [370, -36, 10], [372, -84, 10], [420, -110, 10], [485, -96, 10], [506, -66, 10], [512, -45, -30], [516, -20, 10], [520, 0, 30], [528, 40, 10],
+    [555, 68, 10], [588, 52, 10], [585, 0, -30], [575, -40, 10], [545, -52, 10], [512, -46, 34], [480, -36, 10], [455, -18, 10], [440, 0, -30],
+    [425, 40, 10], [400, 75, 10], [360, 95, 10]];
+  // 結び目の中心から広げる。右端の元綱は動かさない
+  const grow = (points, s) => points.map(([x, y, z]) => (x > 650 ? [x, y, z] : [480 + (x - 480) * s, y * s, z]));
+  const names = (cy, tag) => label(900, cy - 34, "元綱", MAIN) + label(tag[0], cy + tag[1], "端", MAIN);
+  const s = 1.6;
+  const at = (x, y, cy) => [480 + (x - 480) * s, cy + y * s];
+  const figure = (height, cy, upto, tip, extra) => ({ height, body: ropes(rope(place(grow([...knot.slice(0, upto), ...tip], s), 0, cy))) + extra });
+  const loop = () => {
+    const cy = 200, [x, y] = at(580, 58, cy);
+    return figure(360, cy, 19, [[580, 58, 10]], names(cy, [x - 10, 140])
+      + arrow(arrowCurve([[x + 70, y - 20], [x + 140, y - 120], [x + 70, y - 220]])));
+  };
+  const around = () => {
+    const cy = 200, [x, y] = at(560, -56, cy);
+    return figure(360, cy, 23, [[560, -56, 10]], names(cy, [x + 50, -130]) + arrow(`M ${x - 60} ${y - 50} L ${x - 170} ${y - 40}`));
+  };
+  const through = () => {
+    const cy = 200, [x, y] = at(360, 95, cy);
+    return figure(380, cy, knot.length, [], names(cy, [x - 40, 160]) + arrow(`M ${x + 40} ${y + 50} L ${x - 90} ${y + 50}`));
+  };
+  const finish = () => {
+    const cy = 120;
+    return { height: 230, body: ropes(rope(place(grow(knot, 0.8), 0, cy))) + label(900, cy - 34, "元綱", MAIN) + label(330, cy + 100, "端", MAIN)
+      + arrow(`M 760 ${cy + 50} L 900 ${cy + 50}`) + arrow(`M 400 ${cy + 120} L 260 ${cy + 120}`) };
+  };
+  return { "01": loop(), "02": around(), "03": through(), "04": finish() };
+}
+
+function futamusubi() {
+  const cx = 760, R = 45;
+  /** 杭に巻く部分。a=0が杭の左の縁、π/2が手前、3π/2が奥 */
+  const wraps = (cy, turns, y0, y1) => Array.from({ length: turns * 8 + 1 }, (_, i) => {
+    const a = (i * Math.PI) / 4;
+    return [cx - R * Math.cos(a), cy + y0 + ((y1 - y0) * i) / (turns * 8), 40 * Math.sin(a)];
+  });
+  /** ひと結び。x はひと結びの右の端、y は元綱の高さ */
+  const hitch = (x, y, h = 1) => [[x - 10, y - 62 * h, 0], [x - 40, y - 58 * h, 10], [x - 52, y - 30 * h, -30], [x - 52, y - 8, 0], [x - 50, y, 34],
+    [x - 46, y + 40 * h, 10], [x - 26, y + 62 * h, 0], [x, y + 44 * h, -10], [x + 4, y, -34], [x - 2, y - 22 * h, 0], [x - 26, y - 34 * h, 20],
+    [x - 52, y - 36 * h, 34], [x - 84, y - 36 * h, 10]];
+  const standing = (cy) => [[-60, cy + 30, 5], [300, cy + 30, 5], [cx - R - 20, cy + 30, 5]];
+  const out = (cy) => [[cx - R - 24, cy - 30, 10], [cx - 110, cy - 34, 5]];
+  const figure = (height, cy, points, extra) => ({ height, body: ropes(rope(points), post(cx, height)) + extra });
+  const names = (cy) => label(110, cy + 90, "元綱", MAIN);
+  const turn = () => {
+    const cy = 140;
+    return figure(260, cy, [...standing(cy), ...wraps(cy, 2, 30, -30), ...out(cy), [cx - 200, cy - 36, 5]],
+      names(cy) + label(cx - 240, cy - 26, "端", MAIN) + arrow(`M ${cx - 130} ${cy - 90} L ${cx - 260} ${cy - 90}`));
+  };
+  const h1 = 520, h2 = 360;
+  const half = () => {
+    const cy = 150;
+    return figure(290, cy, [...standing(cy), ...wraps(cy, 2, 30, -30), ...out(cy), ...hitch(h1, cy + 30), [h1 - 150, cy - 6, 5]],
+      names(cy) + label(h1 - 190, cy + 4, "端", MAIN) + arrow(`M ${h1 - 120} ${cy - 60} L ${h1 - 230} ${cy - 60}`));
+  };
+  const twice = () => {
+    const cy = 150;
+    return figure(290, cy, [...standing(cy), ...wraps(cy, 2, 30, -30), ...out(cy), ...hitch(h1, cy + 30), ...hitch(h2, cy + 30), [h2 - 150, cy - 6, 5]],
+      names(cy) + label(h2 - 190, cy + 4, "端", MAIN));
+  };
+  const finish = () => {
+    const cy = 140, a = cx - 95, b = a - 70;
+    return figure(270, cy, [...standing(cy), ...wraps(cy, 2, 30, -30), [cx - R - 24, cy - 30, 10], ...hitch(a, cy + 30, 0.7).slice(1), ...hitch(b, cy + 30, 0.7).slice(1), [b - 150, cy - 2, 5]],
+      names(cy) + label(b - 190, cy + 8, "端", MAIN) + arrow(`M ${b - 120} ${cy + 90} L ${b - 250} ${cy + 90}`));
+  };
+  return { "01": turn(), "02": half(), "03": twice(), "04": finish() };
+}
+
+function ikari() {
+  const cx = 500, B = 230, k = 2.6;
+  // 左右を反転して描く。記事の手順(端を左から通す)と向きをそろえるため
+  const flip = (points) => points.map(([x, y, z]) => [cx - x, B + y, z]);
+  // 巻き付ける下の辺がまっすぐな、角の丸いリング
+  const ring = part(`<rect x="${cx - 160}" y="${B - 200}" width="320" height="200" rx="80" fill="none" stroke="${METAL.edge}" stroke-width="32"/>`
+    + `<rect x="${cx - 160}" y="${B - 200}" width="320" height="200" rx="80" fill="none" stroke="${METAL.core}" stroke-width="26"/>`, -10);
+  // リングの棒が太いため、巻き付けの部分は縦にも広げる
+  const wide = (points) => points.map(([x, y, z]) => [x * k, Math.abs(y) <= 32 ? y * 1.3 : y, z]);
+  const turn1 = wide([[40, 420, 10], [40, 120, 10], [40, 40, 10], [40, 0, 30], [40, -22, 20], [38, -32, 10], [32, -24, -30], [28, 0, -40], [22, 22, -30], [16, 32, 10]]);
+  const turn2 = wide([[14, 0, 30], [14, -22, 20], [12, -32, 10], [6, -24, -30], [0, 0, -40], [-6, 22, -30], [-12, 32, 10]]);
+  const tuck = wide([[-14, 60, 10], [0, 100, 10], [40, 108, 34], [70, 104, 10], [86, 70, 10], [78, 26, 10], [56, 10, 10], [40, 8, 10], [14, 8, 10],
+    [-14, 10, 10], [-44, 16, 10], [-70, 40, 10]]);
+  const hitch = wide([[-80, 100, 10], [-60, 150, -30], [-25, 168, 10], [40, 176, 34], [70, 182, 10], [80, 204, 10], [64, 222, 10], [40, 224, -34],
+    [10, 214, 10], [-20, 192, 20], [-40, 160, 34], [-50, 120, 10]]);
+  const figure = (height, points, extra) => ({ height, body: ropes(ring, rope(flip(points))) + extra });
+  const at = ([x, y]) => [cx - x * k, B + y];
+  const names = (height) => label(cx - 40 * k - 60, height - 24, "元綱", MAIN);
+  const once = () => figure(420, [...turn1, ...wide([[10, 60, 10], [0, 110, 10], [-6, 150, 10]])],
+    names(420) + label(...at([-30, 160]), "端", MAIN) + arrow(arrowCurve([at([-30, 120]), at([-40, -60]), at([5, -90])])));
+  const twice = () => figure(420, [...turn1, ...turn2, ...wide([[-14, 70, 10], [-20, 120, 10], [-24, 150, 10]])],
+    names(420) + label(...at([-50, 160]), "端", MAIN) + arrow(arrowCurve([at([-40, 130]), at([10, 190]), at([70, 140])])));
+  const pass = () => figure(420, [...turn1, ...turn2, ...tuck, ...wide([[-90, 70, 10], [-100, 100, 10]])],
+    names(420) + label(...at([-100, 140]), "端", MAIN) + arrow(`M ${at([-30, -50]).join(" ")} L ${at([-80, -50]).join(" ")}`));
+  const half = () => figure(520, [...turn1, ...turn2, ...tuck, ...hitch, ...wide([[-60, 90, 10], [-66, 70, 10]])],
+    names(520) + label(...at([-100, 130]), "端", MAIN));
+  return { "01": once(), "02": twice(), "03": pass(), "04": half() };
+}
+
+/** 上から見たクリート。両端のツノの下をロープが通る(z<-20) */
+const cleat = (cx, cy) => part(`<g fill="${METAL.core}" stroke="${METAL.edge}" stroke-width="3">`
+  + `<rect x="${cx - 90}" y="${cy - 36}" width="180" height="72" rx="18"/><rect x="${cx - 210}" y="${cy - 22}" width="420" height="44" rx="22"/></g>`, -10);
+
+function cleatHitch() {
+  const cx = 520, cy = 300;
+  const line = [[-640, -260, 10], [-200, -180, 10], [0, -80, 10], [60, -54, 10], [100, -51, 10]];
+  const base = [[125, -40, -30], [135, 0, -30], [125, 40, -30], [100, 51, 10], [0, 52, 10], [-100, 51, 10], [-125, 40, -30], [-135, 0, -30],
+    [-125, -40, -30], [-100, -52, 10]];
+  const first = [[-80, -48, 20], [-50, -30, 30], [0, 0, 34], [50, 30, 30], [90, 48, 30], [150, 56, 30], [172, 44, 10], [180, 20, -30],
+    [180, -20, -30], [170, -46, 10]];
+  const back = [[130, -56, 30], [90, -48, 40]];
+  const second = [[50, -30, 60], [0, 0, 62], [-50, 30, 60], [-90, 48, 40], [-150, 56, 30], [-172, 44, 10], [-180, 20, -30], [-180, -20, -30], [-166, -48, 10]];
+  const lock = [[-140, -56, 20], [-110, -40, 30], [-60, -8, 30], [-20, 18, 30], [30, 48, 30], [70, 70, 10], [110, 100, 10]];
+  const figure = (points, extra) => ({ height: 470, body: ropes(cleat(cx, cy), rope(place(points, cx, cy))) + label(120, 150, "元綱", MAIN) + extra });
+  const at = ([x, y]) => [cx + x, cy + y];
+  const around = () => figure([...line, ...base, [-122, -70, 10], [-150, -92, 10]],
+    label(...at([-190, -100]), "端", MAIN) + arrow(arrowCurve([at([-250, -20]), at([-120, 110]), at([80, 120])])));
+  const cross = () => figure([...line, ...base, ...first.slice(0, 6), [200, 80, 10], [220, 110, 10]],
+    label(...at([260, 130]), "端", MAIN) + arrow(arrowCurve([at([270, 80]), at([320, 0]), at([250, -80])])));
+  const eight = () => figure([...line, ...base, ...first, [130, -80, 10], [100, -120, 10]],
+    label(...at([150, -120]), "端", MAIN) + arrow(arrowCurve([at([60, -150]), at([-40, -170]), at([-150, -140])])));
+  // 輪を作り、端側のロープが下になる向きに返した形。この輪を左のツノに掛ける
+  const loopReady = () => figure([...line, ...base, ...first, ...back, ...second.slice(0, 5), [-250, 70, 10], [-320, 40, 10], [-332, -10, 10],
+    [-292, -52, 10], [-242, -32, 10], [-234, 20, 10], [-238, 64, -30], [-232, 110, 10], [-214, 150, 10]],
+    label(...at([-170, 160]), "端", MAIN) + arrow(arrowCurve([at([-310, -80]), at([-250, -140]), at([-200, -50])])));
+  const done = () => figure([...line, ...base, ...first, ...back, ...second, ...lock],
+    label(...at([150, 100]), "端", MAIN) + arrow(`M ${at([90, 130]).join(" ")} L ${at([150, 170]).join(" ")}`));
+  return { "01": around(), "02": cross(), "03": eight(), "04": loopReady(), "05": done() };
+}
+
+const THIN = { ...LEADER };
+function tsunagi() {
+  const thickRope = (points) => ({ points, color: MAIN, core: 26 });
+  const thinRope = (points) => ({ points, color: THIN, core: 16 });
+  const bight = [[-60, 40, 10], [300, 40, 10], [520, 40, 10], [570, 36, 10], [596, 14, 10], [596, -14, 10], [570, -36, 10], [520, -40, 10], [300, -40, 10], [250, -40, 10]];
+  const enter = [[1060, 0, 10], [760, 0, 10], [640, 0, 10], [600, 0, -30], [570, 0, 20], [540, 0, 40], [500, 0, 40], [470, -4, 40], [455, -20, 34],
+    [452, -40, 34], [450, -70, 20], [430, -92, 10], [400, -80, 10], [392, -40, -34], [390, 0, -30], [392, 40, -34], [400, 80, 10], [440, 100, 10],
+    [500, 95, 10], [520, 70, 10]];
+  const tuck = [[524, 40, 24], [524, 16, 20], [524, 0, 10], [524, -16, 20], [524, -40, 34]];
+  const names = (cy) => label(110, cy + 90, "太いロープ", MAIN) + label(880, cy - 30, "細いロープ", THIN);
+  const figure = (height, cy, thin, extra) => ({ height, body: ropes(thickRope(place(bight, 0, cy)), thinRope(place(thin, 0, cy))) + names(cy) + extra });
+  const start = () => figure(250, 120, [[1060, 0, 10], [800, 0, 10], [700, 0, 10]], arrow(arrowCurve([[690, 160], [640, 190], [610, 140]])));
+  const wrap = () => figure(330, 160, [...enter, [530, 50, 10]], arrow(arrowCurve([[560, 280], [600, 200], [560, 150]])));
+  const single = () => figure(330, 170, [...enter, ...tuck, [526, -80, 20], [530, -130, 10]], label(700, 60, "細いロープの端", THIN));
+  const tight = () => {
+    const cy = 110, s = 0.75, shrink = (points) => points.map(([x, y, z]) => [x > 700 || x < 300 ? x : 500 + (x - 500) * s, y * s, z]);
+    return { height: 220, body: ropes(thickRope(place(shrink(bight), 0, cy)), thinRope(place(shrink([...enter, ...tuck, [526, -70, 20], [530, -100, 10]]), 0, cy)))
+      + label(110, cy + 80, "太いロープ", MAIN) + label(880, cy - 30, "細いロープ", THIN) + arrow(`M 250 ${cy - 70} L 120 ${cy - 70}`) + arrow(`M 760 ${cy + 40} L 890 ${cy + 40}`) };
+  };
+  // 二重つなぎ。1回目に通した端を、もう一度太いロープの輪に巻き付けて同じすき間に通す
+  const second = [[526, -80, 34], [500, -114, 10], [420, -120, 10], [366, -96, 10], [360, -40, -34], [358, 0, -30], [360, 40, -34], [370, 100, 10],
+    [430, 124, 10], [520, 122, 10], [552, 90, 10], [556, 40, 24], [556, 16, 20], [556, 0, 10], [556, -16, 20], [556, -40, 34], [558, -90, 20], [560, -150, 10]];
+  const double = () => figure(360, 190, [...enter, ...tuck, ...second], label(740, 70, "細いロープの端", THIN));
+  return { "01": start(), "02": wrap(), "03": single(), "04": tight(), "05": double() };
+}
+
+function honmusubi() {
+  const right = { ...LEADER };
+  // 青の輪の中を水色の2本が手前に通り、水色の輪は青の2本の奥を回る。どちらのロープも、2本が同じ側に出る
+  const blue = [[-60, -40, 0], [300, -40, 0], [560, -40, 0], [600, -32, 0], [622, 0, -10], [600, 32, 0], [560, 40, 0], [300, 40, 0], [180, 40, 0]];
+  const light = [[1060, 18, 30], [700, 18, 30], [560, 18, 30], [480, 18, 30], [450, 40, 30], [430, 62, 10], [400, 66, -30], [376, 40, -30],
+    [372, 0, -30], [376, -40, -30], [400, -66, -30], [430, -62, 10], [450, -40, 30], [480, -18, 30], [560, -18, 30], [700, -18, 30], [820, -18, 30]];
+  const figure = (height, cy, s, extra) => {
+    const shrink = (points) => points.map(([x, y, z]) => [x > 760 || x < 240 ? x : 500 + (x - 500) * s, y * s, z]);
+    return { height, body: ropes(rope(place(shrink(blue), 0, cy)), { points: place(shrink(light), 0, cy), color: right }) + extra };
+  };
+  const loose = () => figure(240, 120, 1, label(110, 60, "左のロープ", MAIN) + label(890, 200, "右のロープ", right));
+  const tight = () => figure(220, 110, 0.7, label(110, 54, "左のロープ", MAIN) + label(890, 186, "右のロープ", right)
+    + arrow("M 300 150 L 170 150") + arrow("M 700 70 L 830 70"));
+  return { "01": loose(), "02": tight() };
+}
+
+/** 締めた結び目。小さくて線の通り道は描けないため、形だけにする */
+const ropeKnot = (x, y) => part(`<g stroke-linecap="round"><ellipse cx="${x}" cy="${y}" rx="38" ry="32" fill="${MAIN.core}" stroke="${MAIN.edge}" stroke-width="3"/>`
+  + [-14, 4, 22].map((dx) => `<path d="M ${x + dx - 10} ${y + 24} L ${x + dx + 4} ${y - 24}" stroke="${MAIN.edge}" stroke-width="3"/>`).join("") + "</g>", 70);
+
+function nankin() {
+  const standing = [[1060, -50, 10], [800, -50, 10], [720, -50, 10]];
+  const middle = [[660, -62, 10], [590, -80, 10], [530, -76, 10], [500, -50, 10], [530, -24, 10], [590, -20, 10], [660, -38, 10]];
+  const work = [[650, -36, 10], [620, 10, 10], [540, 40, 10], [300, 44, 10], [150, 44, 10], [116, 42, 5], [80, 40, -20], [46, 34, -34], [30, 20, -10],
+    [44, 6, 20], [80, 2, 30], [116, 0, 30], [160, 0, 10], [300, 0, 10], [480, 0, 10], [540, -4, 10], [560, -25, -30], [566, -50, 10],
+    [562, -76, 34], [550, -100, 10], [520, -112, 10]];
+  const hitch = (x, y) => [[x - 10, y - 62, 10], [x - 40, y - 58, 10], [x - 52, y - 30, -30], [x - 52, y - 8, 10], [x - 50, y, 34],
+    [x - 46, y + 40, 10], [x - 26, y + 62, 10], [x, y + 44, 10], [x + 4, y, -34], [x - 2, y - 22, 10], [x - 26, y - 34, 20],
+    [x - 52, y - 36, 34], [x - 84, y - 36, 10]];
+  const figure = (height, cy, tail, extra) => ({ height, body: ropes(ringOf(80, cy + 20, 36),
+    rope(place([...standing, ...middle], 0, cy)), rope(place([...work, ...tail], 0, cy)), ropeKnot(700, cy - 48)) + label(900, cy - 84, "元綱", MAIN) + extra });
+  const pull = () => figure(280, 160, [[470, -108, 10], [430, -104, 10]],
+    label(390, 70, "端", MAIN) + label(720, 60, "途中の輪", MAIN) + arrow("M 400 100 L 270 100"));
+  const done = () => figure(300, 170, [[460, -100, 10], [410, -70, 10], ...hitch(400, 22), ...hitch(290, 22), [190, -20, 10], [180, -50, 10]],
+    label(150, 120, "端", MAIN));
+  return { "01": pull(), "02": done() };
+}
+
 const ARTICLES = {
+  ropework_moyai: moyai, ropework_makimusubi: makimusubi, ropework_figure8: figure8, ropework_futamusubi: futamusubi,
+  ropework_ikari: ikari, ropework_cleat: cleatHitch, ropework_tsunagi: tsunagi, ropework_honmusubi: honmusubi, ropework_nankin: nankin,
   knot_densha: densha, knot_uni: uni, knot_clinch: clinch, knot_hangman: hangman, knot_palomar: palomar,
   knot_blood: blood, knot_surgeon: surgeon, knot_figure8loop: figure8loop, knot_chichiwa: chichiwa,
   knot_fg: fg, knot_pr: pr, knot_sf: sf, knot_noname: noname,
@@ -982,7 +1287,8 @@ mkdirSync(work, { recursive: true });
 const targets = process.argv[2] ? [process.argv[2]] : Object.keys(ARTICLES);
 for (const article of targets) {
   if (!ARTICLES[article]) throw new Error(`図の定義がない: ${article}`);
-  const output = join(ROOT, "image_inbox", "knot", article);
+  const category = article.split("_")[0];
+  const output = join(ROOT, "image_inbox", category, article);
   mkdirSync(output, { recursive: true });
   for (const [name, figure] of Object.entries(ARTICLES[article]())) {
     const html = join(work, `${article}_${name}.html`);
@@ -992,6 +1298,6 @@ for (const article of targets) {
       `--force-device-scale-factor=${SCALE}`, `--window-size=${WIDTH},${figure.height}`,
       `--screenshot=${join(output, `${name}.png`)}`, `file:///${html.replaceAll("\\", "/")}`,
     ], { stdio: "ignore" });
-    console.log(`image_inbox/knot/${article}/${name}.png`);
+    console.log(`image_inbox/${category}/${article}/${name}.png`);
   }
 }
