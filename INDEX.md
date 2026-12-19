@@ -16,11 +16,12 @@ TSURI HUB「釣りwikiページ」向けリサーチメモの一覧・進捗管�
   - [8. category(釣種)](#8-category釣種)
   - [9. technique(釣りテクニック)](#9-technique釣りテクニック)
   - [10. knot(ノット・結び方)](#10-knotノット結び方)
-  - [11. cooking(魚の持ち帰り・下処理・料理)](#11-cooking魚の持ち帰り下処理料理)
-  - [12. seasonal(季節・シーズナルカレンダー)](#12-seasonal季節シーズナルカレンダー)
-  - [13. species(魚種図鑑)](#13-species魚種図鑑)
-  - [14. glossary(用語集)](#14-glossary用語集)
-  - [15. 運用メモ](#15-運用メモ)
+  - [11. ropework(ロープワーク)](#11-ropeworkロープワーク)
+  - [12. cooking(魚の持ち帰り・下処理・料理)](#12-cooking魚の持ち帰り下処理料理)
+  - [13. seasonal(季節・シーズナルカレンダー)](#13-seasonal季節シーズナルカレンダー)
+  - [14. species(魚種図鑑)](#14-species魚種図鑑)
+  - [15. glossary(用語集)](#15-glossary用語集)
+  - [16. 運用メモ](#16-運用メモ)
 
 <!-- /TOC -->
 
@@ -37,6 +38,7 @@ TSURI HUB「釣りwikiページ」向けリサーチメモの一覧・進捗管�
 ├── category/category_*.md
 ├── technique/technique_*.md
 ├── knot/knot_*.md
+├── ropework/ropework_*.md
 ├── cooking/cooking_*.md
 ├── seasonal/seasonal_*.md
 ├── species/species_*.md
@@ -180,20 +182,38 @@ DAIWAの釣りカテゴリ([https://www.daiwa.com/jp/fishingcategory/](https://w
 | [knot/knot_bimini.md](knot/knot_bimini.md) | ビミニツイスト | 下書き | 2026-08-24 |
 | [knot/knot_spider.md](knot/knot_spider.md) | スパイダーヒッチ | 下書き | 2026-08-24 |
 
-## 11. cooking(魚の持ち帰り・下処理・料理)
+## 11. ropework(ロープワーク)
+釣り糸ではなくロープの結び方・扱い方を扱う(船の係留・アンカー・荷物の固定など)。
+釣り糸の結び方はknotで扱う。
+本体側の`WikiFormConst.CATEGORY`に`ropework`を追加するまで、`import_wiki`は本カテゴリを取り込まない(未知のcategoryとしてスキップされる)。
+
+| ファイル名 | トピック | ステータス | 更新日 |
+|---|---|---|---|
+| [ropework/ropework_moyai.md](ropework/ropework_moyai.md) | もやい結び(ボーラインノット) | 下書き | 2026-12-19 |
+| [ropework/ropework_cleat.md](ropework/ropework_cleat.md) | クリート止め(クリートヒッチ) | 下書き | 2026-12-19 |
+| [ropework/ropework_makimusubi.md](ropework/ropework_makimusubi.md) | 巻き結び(クローブヒッチ) | 下書き | 2026-12-19 |
+| [ropework/ropework_futamusubi.md](ropework/ropework_futamusubi.md) | ひと結び・ふた結び(ハーフヒッチ・ツーハーフヒッチ、ラウンドターン&ツーハーフヒッチ) | 下書き | 2026-12-19 |
+| [ropework/ropework_ikari.md](ropework/ropework_ikari.md) | いかり結び(アンカーベンド) | 下書き | 2026-12-19 |
+| [ropework/ropework_tsunagi.md](ropework/ropework_tsunagi.md) | 一重つなぎ・二重つなぎ(シートベンド・ダブルシートベンド) | 下書き | 2026-12-19 |
+| [ropework/ropework_honmusubi.md](ropework/ropework_honmusubi.md) | 本結び(リーフノット) | 下書き | 2026-12-19 |
+| [ropework/ropework_figure8.md](ropework/ropework_figure8.md) | 8の字結び(エイトノット) | 下書き | 2026-12-19 |
+| [ropework/ropework_nankin.md](ropework/ropework_nankin.md) | 南京結び(トラッカーズヒッチ) | 下書き | 2026-12-19 |
+| [ropework/ropework_coil.md](ropework/ropework_coil.md) | ロープのまとめ方(コイル・棒結び) | 下書き | 2026-12-19 |
+
+## 12. cooking(魚の持ち帰り・下処理・料理)
 
 | ファイル名 | トピック | ステータス | 更新日 |
 |---|---|---|---|
 | (要選定) | - | - | - |
 
-## 12. seasonal(季節・シーズナルカレンダー)
+## 13. seasonal(季節・シーズナルカレンダー)
 魚種横断で1ファイルに一本化する(エリア別・釣り方別には分割しない)。月ごとに主な対象魚を一覧化し、詳細はspecies_*.mdへリンクする。
 
 | ファイル名 | トピック | ステータス | 更新日 |
 |---|---|---|---|
 | seasonal/seasonal_calendar.md | 年間シーズナルカレンダー(魚種横断) | 未着手 | - |
 
-## 13. species(魚種図鑑)
+## 14. species(魚種図鑑)
 
 | ファイル名 | トピック | ステータス | 更新日 |
 |---|---|---|---|
@@ -348,7 +368,7 @@ DAIWAの釣りカテゴリ([https://www.daiwa.com/jp/fishingcategory/](https://w
 | [species/species_mafugu.md](species/species_mafugu.md) | マフグ | 要出典確認 | 2026-08-25 |
 | [species/species_medai.md](species/species_medai.md) | メダイ | 要出典確認 | 2026-08-25 
 
-## 14. glossary(用語集)
+## 15. glossary(用語集)
 
 | ファイル名 | トピック | ステータス | 更新日 |
 |---|---|---|---|
@@ -478,7 +498,7 @@ DAIWAの釣りカテゴリ([https://www.daiwa.com/jp/fishingcategory/](https://w
 | [glossary/glossary_gorota.md](glossary/glossary_gorota.md) | ゴロタ(ゴロタ浜・ゴロタ場) | 下書き | 2026-09-14 |
 | [glossary/glossary_lunker.md](glossary/glossary_lunker.md) | ランカー | 下書き | 2026-09-14 |
 
-## 15. 運用メモ
+## 16. 運用メモ
 - 新規トピック追加時は該当カテゴリの表に行を追加し、ファイル作成後にステータス・更新日を更新する。
 - categoryとtechniqueは別物である。categoryはDAIWAの釣種分類に対応する「釣り方の種類」(例: アジング、サビキ釣り)を1種1記事でまとめ、対象魚・タックル傾向・基本手順を扱う。techniqueは複数のcategoryにまたがりうる個別の技術・コツ(例: ワンピッチジャーク、アワセ方)を扱う。旧`technique/`の内容は2026-08-28に`category/`へ移行した。
 - テンプレートは[_templates/](_templates/)配下を参照してコピーする。
