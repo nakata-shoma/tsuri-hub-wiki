@@ -25,6 +25,9 @@ SIZE_CAP_BY_LINES = {1: 128, 2: 104, 3: 82}
 TITLE_MAX_LINES = 3
 # 語を割らずに置くために字を小さくしてよい下限。これより小さくなるなら語の途中で折る
 SEGMENT_MIN_SIZE = 76
+# 複数の語から成る長い題だけに許す下限。「マイクロプラスチック問題」のような区切りの無い12字を1行に収めるため。
+# 1語だけの題(「トラウトルアーフィッシング」)は、ここまで小さくするより語の途中で折るほうが読みやすい
+SEGMENT_MIN_SIZE_LONG = 64
 # 行が1つ増えるごとに、字の大きさから引く点。大きい字で3行より、少し小さい字で2行を選ばせる
 LINE_PENALTY = 14
 SUB_SIZE = 38
@@ -39,13 +42,19 @@ SHADOW_RATIO = 0.06
 
 NAVY = "#141a6b"
 WHITE = "#ffffff"
+# beginner の札の左半分の色(初心者マークの黄)
+BEGINNER_YELLOW = "#ffd100"
 
 # (表示名, カテゴリの色, その上に置く字の色)。カテゴリの色は draw_bg.mjs の TONES の枠線と合わせ、札・副題の帯・タイトルの影に使う。
 # 表示名は本体の WikiFormConst.CATEGORY に合わせる。ropework は本体にまだ無いので仮の名前
 CATEGORY = {
     "knot": ("ノット・結び方", "#1c93e5", WHITE),
     "safety": ("安全・海の危険", "#ef8a17", NAVY),
-    "ropework": ("ロープワーク", "#0357af", WHITE),
+    "ropework": ("ロープワーク", "#7650b8", WHITE),
+    "species": ("魚種図鑑", "#4a6076", WHITE),
+    "category": ("釣種", "#0b8577", WHITE),
+    "manner": ("マナー・ルール", "#cc3f70", WHITE),
+    "beginner": ("初心者ガイド", "#2e9e46", NAVY),
 }
 
 NO_LINE_START = "、。，．・：；？！ー－～）」』】〕］｝)]}ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ/"
@@ -72,17 +81,25 @@ def split_title(title):
 
 
 def break_units(text):
-    """折り返してよい位置で区切る。英数字の続きと、行頭・行末に置かない文字は前後の字から離さない"""
+    """
+    折り返してよい位置で区切る。英数字の続きと、行頭・行末に置かない文字は前後の字から離さない。
+    括弧の中も折らない(「(ワー/ム)」のように割れるのを防ぐ)
+    """
     units = []
+    depth = 0
     for char in text:
         prev = units[-1][-1] if units else ""
-        if prev and prev not in BREAK_AFTER and (
+        if prev and (depth > 0 or prev not in BREAK_AFTER and (
             (char.isascii() and prev.isascii() and char not in NO_LINE_END)
             or char in NO_LINE_START or prev in NO_LINE_END
-        ):
+        )):
             units[-1] += char
         else:
             units.append(char)
+        if char in "(（":
+            depth += 1
+        elif char in ")）" and depth > 0:
+            depth -= 1
     return units
 
 
@@ -117,15 +134,21 @@ def fits(size, lines, max_height):
             and size * (1 + (len(lines) - 1) * LINE_HEIGHT) <= max_height)
 
 
-def fit_by_segments(draw, text, max_width, max_height):
+# 語の区切り: 「・」の後、括弧の前後、漢字の後の「と」。「との」は1語として扱い、「と」と「の」の間では折らない
+BREAKS = r"(?<=[・)）])|(?=[(（])|(?<=[一-龥々）)]と)(?!の)"
+# 上の区切りで収まらないときだけ、漢字・カタカナの後の「の」でも折る。
+# いつも使うと「撮影・動画配信の/マナー」のように「・」より先に「の」で折れる。前を漢字・カタカナに限るのは「8の字」を割らないため
+BREAKS_WITH_NO = BREAKS + r"|(?<=[一-龥々ァ-ヴー]の)"
+
+
+def fit_by_segments(draw, segments, max_width, max_height, min_size):
     """
-    区切り(「・」の後、括弧の前後、漢字の後の「と」)で分けた語を割らずに行へ詰める。
+    区切りで分けた語を割らずに行へ詰める。
     字の大きさごとに詰め方を試し、「字の大きさ − 行が増える分の減点」がいちばん大きいものを選ぶ。
-    SEGMENT_MIN_SIZE まで小さくしても入らなければ None。改行が項目の区切りを兼ねるので、行末の「・」は落とす
+    min_size まで小さくしても入らなければ None。改行が項目の区切りを兼ねるので、行末の「・」は落とす
     """
-    segments = [part for part in re.split(r"(?<=[・)）])|(?=[(（])|(?<=[一-龥々）)]と)", text) if part]
     best = None
-    for size in range(TITLE_SIZE, SEGMENT_MIN_SIZE - 1, -2):
+    for size in range(TITLE_SIZE, min_size - 1, -2):
         loaded = heading(size)
         lines = [""]
         for segment in segments:
@@ -141,8 +164,13 @@ def fit_by_segments(draw, text, max_width, max_height):
 
 
 def fit_title(draw, text, max_width, max_height):
-    if fitted := fit_by_segments(draw, text, max_width, max_height):
-        return fitted
+    for pattern, min_size in ((BREAKS, SEGMENT_MIN_SIZE), (BREAKS_WITH_NO, SEGMENT_MIN_SIZE),
+                              (BREAKS_WITH_NO, SEGMENT_MIN_SIZE_LONG)):
+        segments = [part for part in re.split(pattern, text) if part]
+        if min_size < SEGMENT_MIN_SIZE and len(segments) == 1:
+            break
+        if fitted := fit_by_segments(draw, segments, max_width, max_height, min_size):
+            return fitted
     size = TITLE_SIZE
     while True:
         loaded = heading(size)
@@ -207,8 +235,17 @@ def render(category, title):
     # 枠の内側の左上にカテゴリ名
     chip_font = font(bold, 28)
     chip_width = draw.textlength(label, font=chip_font) + 40
-    draw.rounded_rectangle([52, 50, 52 + chip_width, 50 + 50], radius=25, fill=color)
-    draw.text((52 + chip_width / 2, 50 + 25), label, font=chip_font, fill=on_color, anchor="mm")
+    chip = [52, 50, 52 + chip_width, 50 + 50]
+    draw.rounded_rectangle(chip, radius=25, fill=color)
+    if category == "beginner":
+        half_mask = Image.new("L", image.size, 0)
+        ImageDraw.Draw(half_mask).rounded_rectangle(chip, radius=25, fill=255)
+        half_mask.paste(0, (int(52 + chip_width / 2), 0, WIDTH, HEIGHT))
+        image.paste(BEGINNER_YELLOW, (0, 0), half_mask)
+        draw = ImageDraw.Draw(image)
+    # 2色の札は緑の上で字が沈むので、白い縁取りを付ける
+    rim = 3 if category == "beginner" else 0
+    draw.text((52 + chip_width / 2, 50 + 25), label, font=chip_font, fill=on_color, anchor="mm", stroke_width=rim, stroke_fill=WHITE)
 
     # 枠の内側の右下にロゴとサイト名
     brand_font = font("exo2/Exo2-Italic-VF.ttf", 30, 900)
